@@ -9,7 +9,10 @@ struct AppRow: View {
                 .resizable()
                 .frame(width: 24, height: 24)
                 .accessibilityHidden(true)
-            Text(entry.name)
+            VStack(alignment: .leading) {
+                Text(entry.name)
+                Text(entry.id).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
             Spacer()
         }
     }
