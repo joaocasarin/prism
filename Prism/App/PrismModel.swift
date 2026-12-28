@@ -16,6 +16,9 @@ final class PrismModel {
     }
 
     func update() {
+        let focusedApp = NSWorkspace.shared.frontmostApplication
+        Keyboard.apply(rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault))
+
         var found: [String: AppEntry] = [:]
         for app in AppEntry.running() {
             found[app.id] = app

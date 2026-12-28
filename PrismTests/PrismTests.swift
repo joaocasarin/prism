@@ -16,6 +16,16 @@ struct PrismTests {
         #expect(AppRules(defaults: defaults).pathsByAppID.isEmpty)
     }
 
+    @Test func onlyMarkedAppsUseFunctionKeys() throws {
+        var rules = AppRules(defaults: try emptyDefaults())
+        rules.set(true, for: tibia)
+
+        #expect(rules.mode(for: tibia.id, systemDefault: .media) == .function)
+        #expect(rules.mode(for: "test.other", systemDefault: .media) == .media)
+        #expect(rules.mode(for: "test.other", systemDefault: .function) == .function)
+        #expect(rules.mode(for: nil, systemDefault: .media) == .media)
+    }
+
     private func emptyDefaults() throws -> UserDefaults {
         let suite = "PrismTests"
         let defaults = try #require(UserDefaults(suiteName: suite))

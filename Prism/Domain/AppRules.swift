@@ -19,4 +19,9 @@ struct AppRules {
         pathsByAppID[entry.id] = enabled ? entry.path : nil
         defaults.set(pathsByAppID, forKey: Self.key)
     }
+
+    func mode(for appID: String?, systemDefault: FnKeyMode) -> FnKeyMode {
+        guard let appID, contains(appID) else { return systemDefault }
+        return .function
+    }
 }

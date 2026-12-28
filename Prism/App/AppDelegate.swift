@@ -5,6 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let workspaceEvents = [
+            NSWorkspace.didActivateApplicationNotification,
             NSWorkspace.didLaunchApplicationNotification,
             NSWorkspace.didTerminateApplicationNotification,
         ]
@@ -13,6 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self, selector: #selector(workspaceChanged), name: name, object: nil)
         }
         model.update()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        Keyboard.apply(Keyboard.systemDefault)
     }
 
     @objc private func workspaceChanged() {
