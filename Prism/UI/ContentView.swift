@@ -18,6 +18,10 @@ struct ContentView: View {
                 section("Open", entries: model.entries.filter(\.isRunning))
                 section("Saved, not open", entries: model.entries.filter { !$0.isRunning })
             }
+            Divider()
+            LoginToggle()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
         }
         .frame(minWidth: 340, minHeight: 320)
     }
