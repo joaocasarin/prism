@@ -1,17 +1,12 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    let model: PrismModel
 
-#Preview {
-    ContentView()
+    var body: some View {
+        List(model.entries) { entry in
+            AppRow(entry: entry)
+        }
+        .frame(minWidth: 340, minHeight: 320)
+    }
 }
