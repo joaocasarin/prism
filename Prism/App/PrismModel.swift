@@ -24,7 +24,7 @@ final class PrismModel {
         var found: [String: AppEntry] = [:]
         for (id, path) in rules.pathsByAppID {
             let name = URL(filePath: path).deletingPathExtension().lastPathComponent
-            found[id] = AppEntry(id: id, name: name, path: path, isRunning: false)
+            found[id] = AppEntry(id: id, name: name, path: path)
         }
         for app in AppEntry.running() {
             found[app.id] = app
