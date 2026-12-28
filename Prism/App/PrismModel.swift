@@ -5,6 +5,7 @@ import Observation
 final class PrismModel {
     private(set) var rules: AppRules
     private(set) var entries: [AppEntry] = []
+    private(set) var keyboardFailed = false
 
     init(rules: AppRules = AppRules()) {
         self.rules = rules
@@ -17,7 +18,8 @@ final class PrismModel {
 
     func update() {
         let focusedApp = NSWorkspace.shared.frontmostApplication
-        Keyboard.apply(rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault))
+        let mode = rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault)
+        keyboardFailed = !Keyboard.apply(mode)
 
         var found: [String: AppEntry] = [:]
         for app in AppEntry.running() {

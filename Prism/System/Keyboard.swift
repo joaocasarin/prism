@@ -17,8 +17,9 @@ enum Keyboard {
         return result == KERN_SUCCESS ? connection : nil
     }()
 
-    static func apply(_ mode: FnKeyMode) {
-        guard let connection else { return }
-        IOHIDSetCFTypeParameter(connection, kIOHIDFKeyModeKey as CFString, mode.rawValue as CFNumber)
+    @discardableResult
+    static func apply(_ mode: FnKeyMode) -> Bool {
+        guard let connection else { return false }
+        return IOHIDSetCFTypeParameter(connection, kIOHIDFKeyModeKey as CFString, mode.rawValue as CFNumber) == KERN_SUCCESS
     }
 }

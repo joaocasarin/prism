@@ -5,6 +5,11 @@ struct ContentView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            if model.keyboardFailed {
+                Label("macOS didn’t let Prism change the keyboard.", systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.red)
+                    .padding()
+            }
             Text("Turn on the apps that should use F1–F12 without holding fn.")
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
