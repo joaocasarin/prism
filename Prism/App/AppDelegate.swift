@@ -16,6 +16,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.update()
     }
 
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
         Keyboard.apply(Keyboard.systemDefault)
     }
