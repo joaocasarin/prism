@@ -14,13 +14,25 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-            List(model.entries) { entry in
-                AppRow(entry: entry, usesFunctionKeys: Binding(
-                    get: { model.rules.contains(entry.id) },
-                    set: { model.setUsesFunctionKeys($0, for: entry) }
-                ))
+            List {
+                section("Open", entries: model.entries.filter(\.isRunning))
+                section("Saved, not open", entries: model.entries.filter { !$0.isRunning })
             }
         }
         .frame(minWidth: 340, minHeight: 320)
+    }
+
+    @ViewBuilder
+    private func section(_ title: String, entries: [AppEntry]) -> some View {
+        if !entries.isEmpty {
+            Section(title) {
+                ForEach(entries) { entry in
+                    AppRow(entry: entry, usesFunctionKeys: Binding(
+                        get: { model.rules.contains(entry.id) },
+                        set: { model.setUsesFunctionKeys($0, for: entry) }
+                    ))
+                }
+            }
+        }
     }
 }

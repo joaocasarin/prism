@@ -4,7 +4,7 @@ import Testing
 
 @MainActor
 struct PrismTests {
-    private let tibia = AppEntry(id: "test.tibia", name: "Tibia", path: "/Applications/Tibia.app")
+    private let tibia = AppEntry(id: "test.tibia", name: "Tibia", path: "/Applications/Tibia.app", isRunning: true)
 
     @Test func rulesSurviveRelaunchAndCanBeRemoved() throws {
         let defaults = try emptyDefaults()
@@ -14,6 +14,15 @@ struct PrismTests {
 
         rules.set(false, for: tibia)
         #expect(AppRules(defaults: defaults).pathsByAppID.isEmpty)
+    }
+
+    @Test func savedAppsShowWhileClosed() throws {
+        var rules = AppRules(defaults: try emptyDefaults())
+        rules.set(true, for: tibia)
+
+        let model = PrismModel(rules: rules)
+        model.update()
+        #expect(model.entries.contains { $0.id == tibia.id && !$0.isRunning })
     }
 
     @Test func onlyMarkedAppsUseFunctionKeys() throws {
