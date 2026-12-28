@@ -3,8 +3,8 @@ import SwiftUI
 struct ContentView: View {
     let model: PrismModel
 
-    @AppStorage("showsAppsTurnedOn") private var showsAppsTurnedOn = true
-    @AppStorage("showsAppsTurnedOff") private var showsAppsTurnedOff = true
+    @AppStorage("showsEnabledApps") private var showsEnabledApps = true
+    @AppStorage("showsDisabledApps") private var showsDisabledApps = true
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,8 +18,8 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
             List {
-                section("F1–F12 on", isExpanded: $showsAppsTurnedOn, turnedOn: true)
-                section("F1–F12 off", isExpanded: $showsAppsTurnedOff, turnedOn: false)
+                section("Enabled", isExpanded: $showsEnabledApps, enabled: true)
+                section("Disabled", isExpanded: $showsDisabledApps, enabled: false)
             }
             Divider()
             LoginToggle()
@@ -29,9 +29,9 @@ struct ContentView: View {
         .frame(minWidth: 340, minHeight: 320)
     }
 
-    private func section(_ title: String, isExpanded: Binding<Bool>, turnedOn: Bool) -> some View {
+    private func section(_ title: String, isExpanded: Binding<Bool>, enabled: Bool) -> some View {
         DisclosureGroup(title, isExpanded: isExpanded) {
-            ForEach(model.entries.filter { model.rules.contains($0.id) == turnedOn }) { entry in
+            ForEach(model.entries.filter { model.rules.contains($0.id) == enabled }) { entry in
                 AppRow(entry: entry, usesFunctionKeys: Binding(
                     get: { model.rules.contains(entry.id) },
                     set: { model.setUsesFunctionKeys($0, for: entry) }
