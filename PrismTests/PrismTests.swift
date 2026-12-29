@@ -25,6 +25,18 @@ struct PrismTests {
         #expect(model.entries.contains { $0.id == tibia.id })
     }
 
+    @Test func appsWithTheSameNameKeepAFixedOrder() throws {
+        var rules = AppRules(defaults: try emptyDefaults())
+        let ids = (10..<40).map { "test.tibia\($0)" }
+        for id in ids {
+            rules.set(true, for: AppEntry(id: id, name: tibia.name, path: tibia.path))
+        }
+
+        let model = PrismModel(rules: rules)
+        model.update()
+        #expect(model.entries.map(\.id).filter(ids.contains) == ids)
+    }
+
     @Test func onlyMarkedAppsUseFunctionKeys() throws {
         var rules = AppRules(defaults: try emptyDefaults())
         rules.set(true, for: tibia)

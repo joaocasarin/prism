@@ -29,6 +29,9 @@ final class PrismModel {
         for app in AppEntry.running() {
             found[app.id] = app
         }
-        entries = found.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        entries = found.values.sorted {
+            let order = $0.name.localizedStandardCompare($1.name)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
     }
 }
