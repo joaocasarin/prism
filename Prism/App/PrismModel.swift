@@ -5,6 +5,7 @@ import Observation
 final class PrismModel {
     private(set) var rules: AppRules
     private(set) var entries: [AppEntry] = []
+    private(set) var functionKeysOn = false
     private(set) var keyboardFailed = false
 
     init(rules: AppRules = AppRules()) {
@@ -20,6 +21,7 @@ final class PrismModel {
         let focusedApp = NSWorkspace.shared.frontmostApplication
         let mode = rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault)
         keyboardFailed = !Keyboard.apply(mode)
+        functionKeysOn = mode == .function && !keyboardFailed
 
         var found: [String: AppEntry] = [:]
         for (id, path) in rules.pathsByAppID.merging(rules.disabledPathsByAppID, uniquingKeysWith: { enabled, _ in enabled }) {

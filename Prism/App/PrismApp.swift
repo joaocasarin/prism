@@ -14,7 +14,7 @@ struct PrismApp: App {
         .defaultSize(width: 420, height: 480)
         .restorationBehavior(.disabled)
 
-        MenuBarExtra("Prism", systemImage: "keyboard") {
+        MenuBarExtra {
             Button("Open Prism") {
                 openWindow(id: "main")
                 NSApp.activate()
@@ -22,6 +22,12 @@ struct PrismApp: App {
             Divider()
             Button("Quit") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
+        } label: {
+            if delegate.model.functionKeysOn {
+                Image("MenuBarIconActive", label: Text("Prism, F1–F12 on"))
+            } else {
+                Image("MenuBarIcon", label: Text("Prism"))
+            }
         }
     }
 
