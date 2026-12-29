@@ -16,6 +16,18 @@ struct PrismTests {
         #expect(AppRules(defaults: defaults).pathsByAppID.isEmpty)
     }
 
+    @Test func unreadableEntriesDoNotEraseTheOthers() throws {
+        let defaults = try emptyDefaults()
+        defaults.set(["test.valid": "/Valid.app", "test.unreadable": 5], forKey: "functionKeyApps")
+
+        var rules = AppRules(defaults: defaults)
+        #expect(rules.pathsByAppID == ["test.valid": "/Valid.app"])
+
+        rules.set(true, for: tibia)
+        let saved = try #require(defaults.dictionary(forKey: "functionKeyApps"))
+        #expect(Set(saved.keys) == ["test.valid", "test.unreadable", tibia.id])
+    }
+
     @Test func savedAppsShowWhileClosed() throws {
         var rules = AppRules(defaults: try emptyDefaults())
         rules.set(true, for: tibia)
