@@ -14,6 +14,8 @@ You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27 or later.
 2. Select the **Prism** scheme and the **My Mac** destination.
 3. Press `Cmd+R`.
 
+Only one copy of Prism runs at a time. Quit any open copy before you press `Cmd+R`, or Xcode will show that copy instead of your build.
+
 To run the tests, press `Cmd+U`.
 
 ## License
