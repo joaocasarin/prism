@@ -8,6 +8,14 @@ Pick the apps that need F1–F12, such as a game. While one of them is in focus,
 
 Some games open through a launcher that has the same name and icon. Start the game first, then turn on the game, not the launcher. For Tibia, choose `com.tibia.client`.
 
+## Install
+
+You need a Mac with Apple silicon and macOS 15 or later.
+
+1. Download the `.dmg` from the [latest release](https://github.com/joaocasarin/prism/releases/latest) and open it.
+2. Drag **Prism** onto **Applications**. Then open Prism from your Applications folder.
+3. macOS blocks it the first time, because the app isn't notarized by Apple. Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Prism.
+
 ## Run in Xcode
 
 You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27 or later.
@@ -19,6 +27,10 @@ You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27 or later.
 Only one copy of Prism runs at a time. Quit any open copy before you press `Cmd+R`, or Xcode will show that copy instead of your build.
 
 To run the tests, press `Cmd+U`.
+
+## Release
+
+Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and publishes the release. Its version is the project's version plus the run number, such as `1.0.1`.
 
 ## License
 
