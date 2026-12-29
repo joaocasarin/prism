@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The project's version (1.0) plus the run number, so each release gets a new version: 1.0.1, 1.0.2...
+      # The project's version (0.0) plus the run number, so each release gets a new version: 0.0.1, 0.0.2...
       - name: Choose the version
         run: |
           base=$(xcodebuild -project Prism.xcodeproj -target Prism -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
