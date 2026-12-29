@@ -13,10 +13,13 @@ struct ContentView: View {
                     .foregroundStyle(.red)
                     .padding()
             }
-            Text("Turn on the apps that should use F1–F12 without holding fn.")
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Turn on the apps that should use F1–F12 without holding fn.")
+                Text("If a game has a launcher, start the game and turn on the game itself.")
+            }
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
             List {
                 section("Enabled", isExpanded: $showsEnabledApps, enabled: true)
                 section("Disabled", isExpanded: $showsDisabledApps, enabled: false)
