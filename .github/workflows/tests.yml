@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, release]
+  workflow_dispatch:
+  # The release workflow runs these same tests before building.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push to the same branch makes the older run pointless.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # The only GitHub-hosted image with Xcode 27 (Apple silicon).
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      # The image's default Xcode is 27.1; the project is built with 27.3.
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show the Xcode version
+        run: xcodebuild -version
+
+      - name: Run the tests
+        run: >-
+          xcodebuild test -project Prism.xcodeproj -scheme Prism -destination "platform=macOS"
+          -enableCodeCoverage YES -derivedDataPath build/DerivedData -resultBundlePath build/Tests.xcresult
+
+      - name: Summarize
+        if: ${{ !cancelled() && hashFiles('build/Tests.xcresult/Info.plist') != '' }}
+        run: python3 .github/scripts/test-summary.py build/Tests.xcresult >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the test results
+        if: ${{ failure() && hashFiles('build/Tests.xcresult/Info.plist') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: build/Tests.xcresult
+          retention-days: 7
