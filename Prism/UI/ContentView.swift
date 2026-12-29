@@ -32,7 +32,8 @@ struct ContentView: View {
     private func section(_ title: String, isExpanded: Binding<Bool>, enabled: Bool) -> some View {
         DisclosureGroup(title, isExpanded: isExpanded) {
             ForEach(model.entries.filter { model.rules.contains($0.id) == enabled }) { entry in
-                AppRow(entry: entry, usesFunctionKeys: Binding(
+                let sharesName = model.entries.contains { $0.name == entry.name && $0.id != entry.id }
+                AppRow(entry: entry, sharesName: sharesName, usesFunctionKeys: Binding(
                     get: { model.rules.contains(entry.id) },
                     set: { model.setUsesFunctionKeys($0, for: entry) }
                 ))

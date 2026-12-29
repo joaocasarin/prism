@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AppRow: View {
     let entry: AppEntry
+    let sharesName: Bool
     @Binding var usesFunctionKeys: Bool
 
     var body: some View {
@@ -13,12 +14,15 @@ struct AppRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading) {
                     Text(entry.name)
-                    Text(entry.id).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(entry.id)
+                        .font(sharesName ? .callout.bold() : .caption)
+                        .foregroundStyle(sharesName ? .primary : .secondary)
+                        .lineLimit(1)
                 }
                 Spacer()
             }
         }
         .toggleStyle(.switch)
-        .accessibilityLabel(entry.name)
+        .accessibilityLabel(sharesName ? "\(entry.name), \(entry.id)" : entry.name)
     }
 }
