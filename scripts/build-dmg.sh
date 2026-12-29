@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 version="${1:-}"
 fail() { echo "error: $*" >&2; exit 1; }
-[[ "$version" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || fail "version must look like 1.0.1, got '$version'"
+[[ "$version" =~ ^[0-9]+(\.[0-9]+){1,2}(-beta\.[0-9]+)?$ ]] || fail "version must look like 1.0.1 or 1.0.1-beta.1, got '$version'"
 
 # A plain build signs the app with com.apple.security.get-task-allow, for the debugger, which lets other processes
 # take over the app. The app built here goes without it, as an archive does.

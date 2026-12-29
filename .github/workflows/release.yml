@@ -1,6 +1,7 @@
 name: Release
 
-# Every merge into the release branch publishes a release. So does the Run workflow button.
+# Every merge into the release branch publishes a release: 0.0.1.
+# The Run workflow button publishes a pre-release from main: 0.0.1-beta.1.
 on:
   push:
     branches: [release]
@@ -10,14 +11,14 @@ permissions:
   contents: read
 
 concurrency:
-  # A second release waits for the first one instead of racing it.
-  group: release
+  # A second release waits for the first one instead of racing it. Pre-releases wait in their own line.
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   test:
     # The button lets you pick any branch; on the others, everything is skipped.
-    if: ${{ github.ref == 'refs/heads/release' }}
+    if: ${{ github.event_name == 'push' || github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/tests.yml
 
   release:
@@ -39,8 +40,19 @@ jobs:
         run: |
           set -o pipefail
           base=$(xcodebuild -project Prism.xcodeproj -target Prism -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
-          last=$(git ls-remote --tags --refs origin | sed -nE "s|.*refs/tags/v$base\.([0-9]+)$|\1|p" | sort -n | tail -n 1)
-          echo "VERSION=$base.$((${last:-0} + 1))" >> "$GITHUB_ENV"
+          # Prints the number after the last published tag that starts with $1.
+          next() {
+            local last
+            last=$(git ls-remote --tags --refs origin | sed -nE "s|.*refs/tags/$1([0-9]+)$|\1|p" | sort -n | tail -n 1) || return
+            echo $((${last:-0} + 1))
+          }
+          n=$(next "v$base\.")
+          version=$base.$n
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            n=$(next "v$version-beta\.")
+            version=$version-beta.$n
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Build the app and the disk image
         run: ./scripts/build-dmg.sh "$VERSION"
@@ -59,7 +71,14 @@ jobs:
 
           Requires macOS 15 or later, on Apple silicon.
           EOF
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            flags=(--prerelease)
+          else
+            # The change list starts at the last release, not at a pre-release.
+            previous=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
+            flags=(${previous:+--notes-start-tag "$previous"})
+          fi
           # --notes goes before the notes --generate-notes lists from the merged pull requests.
           gh release create "v$VERSION" "build/Prism-$VERSION.dmg" --title "Prism $VERSION" \
-            --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA"
+            --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA" "${flags[@]}"
           echo "Published [Prism $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
