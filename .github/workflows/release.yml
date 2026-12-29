@@ -1,9 +1,10 @@
 name: Release
 
-# Every merge into the release branch publishes a release.
+# Every merge into the release branch publishes a release. So does the Run workflow button.
 on:
   push:
     branches: [release]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,6 +16,8 @@ concurrency:
 
 jobs:
   test:
+    # The button lets you pick any branch; on the others, everything is skipped.
+    if: ${{ github.ref == 'refs/heads/release' }}
     uses: ./.github/workflows/tests.yml
 
   release:
