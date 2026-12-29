@@ -28,13 +28,17 @@ struct PrismTests {
         #expect(Set(saved.keys) == ["test.valid", "test.unreadable", tibia.id])
     }
 
-    @Test func savedAppsShowWhileClosed() throws {
-        var rules = AppRules(defaults: try emptyDefaults())
+    @Test(arguments: [true, false]) func addedAppsShowWhileClosed(enabled: Bool) throws {
+        let defaults = try emptyDefaults()
+        var rules = AppRules(defaults: defaults)
         rules.set(true, for: tibia)
+        rules.set(enabled, for: tibia)
 
-        let model = PrismModel(rules: rules)
+        let model = PrismModel(rules: AppRules(defaults: defaults))
         model.update()
-        #expect(model.entries.contains { $0.id == tibia.id })
+        let entry = try #require(model.entries.first { $0.id == tibia.id })
+        #expect(!entry.isRunning)
+        #expect(model.rules.contains(tibia.id) == enabled)
     }
 
     @Test func appsWithTheSameNameKeepAFixedOrder() throws {
