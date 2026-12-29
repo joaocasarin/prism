@@ -1,0 +1,59 @@
+name: Release
+
+# Every merge into the release branch publishes a release.
+on:
+  push:
+    branches: [release]
+
+permissions:
+  contents: read
+
+concurrency:
+  # A second release waits for the first one instead of racing it.
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    needs: test
+    runs-on: xcode-27
+    timeout-minutes: 30
+    permissions:
+      # Creates the tag and the release.
+      contents: write
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The project's version (1.0) plus the run number, so each release gets a new version: 1.0.1, 1.0.2...
+      - name: Choose the version
+        run: |
+          base=$(xcodebuild -project Prism.xcodeproj -target Prism -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
+          echo "VERSION=$base.$BUILD_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Build the app and the disk image
+        run: ./scripts/build-dmg.sh "$VERSION"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > build/release-notes.md <<EOF
+          ## Install
+
+          1. Download **Prism-$VERSION.dmg** below and open it.
+          2. Drag **Prism** onto **Applications**. Then open Prism from your Applications folder.
+          3. macOS blocks it the first time, because the app isn't notarized by Apple.
+             Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Prism.
+
+          Requires macOS 15 or later, on Apple silicon.
+          EOF
+          # --notes goes before the notes --generate-notes lists from the merged pull requests.
+          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" --title "Prism $VERSION" \
+            --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA"
+          echo "Published [Prism $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
