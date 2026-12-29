@@ -30,7 +30,7 @@ To run the tests, press `Cmd+U`.
 
 ## Release
 
-Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and publishes the release. Its version is the project's version plus the run number, such as `0.0.1`.
+Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and publishes the release. Its version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
 
 ## License
 

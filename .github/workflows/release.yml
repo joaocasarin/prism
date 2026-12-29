@@ -30,11 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The project's version (0.0) plus the run number, so each release gets a new version: 0.0.1, 0.0.2...
+      # The project's version (0.0) plus one more than its last published tag: 0.0.1, 0.0.2...
+      # Failed runs publish no tag, so they skip no version.
       - name: Choose the version
         run: |
+          set -o pipefail
           base=$(xcodebuild -project Prism.xcodeproj -target Prism -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
-          echo "VERSION=$base.$BUILD_NUMBER" >> "$GITHUB_ENV"
+          last=$(git ls-remote --tags --refs origin | sed -nE "s|.*refs/tags/v$base\.([0-9]+)$|\1|p" | sort -n | tail -n 1)
+          echo "VERSION=$base.$((${last:-0} + 1))" >> "$GITHUB_ENV"
 
       - name: Build the app and the disk image
         run: ./scripts/build-dmg.sh "$VERSION"
