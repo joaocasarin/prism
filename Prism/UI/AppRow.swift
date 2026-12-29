@@ -21,8 +21,10 @@ struct AppRow: View {
                 }
                 Spacer()
             }
+            .opacity(entry.isRunning ? 1 : 0.5)
         }
         .toggleStyle(.switch)
         .accessibilityLabel(sharesName ? "\(entry.name), \(entry.id)" : entry.name)
+        .accessibilityHint(entry.isRunning ? "" : "Not open")
     }
 }

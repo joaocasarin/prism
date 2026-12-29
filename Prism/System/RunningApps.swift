@@ -14,7 +14,7 @@ extension NSRunningApplication {
 extension AppEntry {
     init?(_ app: NSRunningApplication) {
         guard let id = app.bundleIDOrPath, let path = (app.bundleURL ?? app.executableURL)?.path else { return nil }
-        self.init(id: id, name: app.localizedName ?? id, path: path)
+        self.init(id: id, name: app.localizedName ?? id, path: path, isRunning: true)
     }
 
     static func running() -> [AppEntry] {
