@@ -19,6 +19,10 @@ struct PrismApp: App {
                 openWindow(id: "main")
                 NSApp.activate()
             }
+            Button("About Prism") {
+                NSApp.activate(ignoringOtherApps: true)
+                NSApp.orderFrontStandardAboutPanel()
+            }
             Divider()
             Button("Quit") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
