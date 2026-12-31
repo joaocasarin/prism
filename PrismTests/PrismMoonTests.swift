@@ -64,6 +64,16 @@ struct PrismMoonTests {
         #expect(host.settings.keysRead.isSuperset(of: ["showsEnabledApps", "showsDisabledApps"]))
     }
 
+    @Test func listShowsOrbitsWindowBehindIt() throws {
+        let view = try makeMoon().makeViewController().view
+        view.frame = CGRect(x: 0, y: 0, width: 380, height: 396)
+        view.layoutSubtreeIfNeeded()
+        let image = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+        view.cacheDisplay(in: view.bounds, to: image)
+        let bottom = try #require(image.colorAt(x: image.pixelsWide / 2, y: image.pixelsHigh - 10))
+        #expect(bottom.alphaComponent == 0)
+    }
+
     private func makeMoon() throws -> any OrbitMoon {
         try bundle.loadAndReturnError()
         let type = try #require(bundle.principalClass as? any OrbitMoon.Type)
