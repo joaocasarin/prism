@@ -14,16 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let workspaceEvents = [
-            NSWorkspace.didActivateApplicationNotification,
-            NSWorkspace.didLaunchApplicationNotification,
-            NSWorkspace.didTerminateApplicationNotification,
-        ]
-        for name in workspaceEvents {
-            NSWorkspace.shared.notificationCenter.addObserver(
-                self, selector: #selector(workspaceChanged), name: name, object: nil)
-        }
-        model.update()
+        model.start()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -31,10 +22,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        Keyboard.apply(Keyboard.systemDefault)
-    }
-
-    @objc private func workspaceChanged() {
-        model.update()
+        model.stop()
     }
 }

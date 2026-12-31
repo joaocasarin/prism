@@ -45,7 +45,7 @@ To run the tests, press `Cmd+U`.
 
 ## Release
 
-Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and publishes the release. Its version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
+Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and `prism.zip`, and publishes them in one release. `prism.zip` is Prism as a moon for Orbit, built from the same code. The release version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
 
 To publish a pre-release from `main`, open **Actions › Release › Run workflow** on GitHub. Its version ends in `-beta` and a number, such as `0.0.1-beta.1`.
 
