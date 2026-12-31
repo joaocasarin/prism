@@ -57,6 +57,9 @@ jobs:
       - name: Build the app and the disk image
         run: ./scripts/build-dmg.sh "$VERSION"
 
+      - name: Build the moon for Orbit
+        run: ./scripts/build-moon.sh "$VERSION"
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,6 +73,8 @@ jobs:
              Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Prism.
 
           Requires macOS 15 or later, on Apple silicon.
+
+          **prism.zip** is Prism for Orbit, which downloads it by itself.
           EOF
           if [ "$GITHUB_REF_NAME" = main ]; then
             flags=(--prerelease)
@@ -79,6 +84,6 @@ jobs:
             flags=(${previous:+--notes-start-tag "$previous"})
           fi
           # --notes goes before the notes --generate-notes lists from the merged pull requests.
-          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" --title "Prism $VERSION" \
+          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" build/prism.zip --title "Prism $VERSION" \
             --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA" "${flags[@]}"
           echo "Published [Prism $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
