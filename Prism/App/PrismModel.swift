@@ -8,8 +8,35 @@ final class PrismModel {
     private(set) var functionKeysOn = false
     private(set) var keyboardFailed = false
 
-    init(rules: AppRules = AppRules()) {
+    private let setKeyboard: @MainActor (FnKeyMode) -> Bool
+    private let keyboardDidFail: @MainActor () -> Void
+
+    init(
+        rules: AppRules = AppRules(),
+        setKeyboard: @escaping @MainActor (FnKeyMode) -> Bool = Keyboard.apply,
+        keyboardDidFail: @escaping @MainActor () -> Void = {}
+    ) {
         self.rules = rules
+        self.setKeyboard = setKeyboard
+        self.keyboardDidFail = keyboardDidFail
+    }
+
+    func start() {
+        let workspaceEvents = [
+            NSWorkspace.didActivateApplicationNotification,
+            NSWorkspace.didLaunchApplicationNotification,
+            NSWorkspace.didTerminateApplicationNotification,
+        ]
+        for name in workspaceEvents {
+            NSWorkspace.shared.notificationCenter.addObserver(
+                self, selector: #selector(workspaceChanged), name: name, object: nil)
+        }
+        update()
+    }
+
+    func stop() {
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
+        apply(Keyboard.systemDefault)
     }
 
     func setUsesFunctionKeys(_ enabled: Bool, for entry: AppEntry) {
@@ -20,7 +47,7 @@ final class PrismModel {
     func update() {
         let focusedApp = NSWorkspace.shared.frontmostApplication
         let mode = rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault)
-        keyboardFailed = !Keyboard.apply(mode)
+        apply(mode)
         functionKeysOn = mode == .function && !keyboardFailed
 
         var found: [String: AppEntry] = [:]
@@ -35,5 +62,15 @@ final class PrismModel {
             let order = $0.name.localizedStandardCompare($1.name)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }
+    }
+
+    private func apply(_ mode: FnKeyMode) {
+        let failed = !setKeyboard(mode)
+        if failed && !keyboardFailed { keyboardDidFail() }
+        keyboardFailed = failed
+    }
+
+    @objc private func workspaceChanged() {
+        update()
     }
 }
