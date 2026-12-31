@@ -57,6 +57,9 @@ jobs:
       - name: Build the app and the disk image
         run: ./scripts/build-dmg.sh "$VERSION"
 
+      - name: Build the moon for Orbit
+        run: ./scripts/build-moon.sh "$VERSION"
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,11 +77,12 @@ jobs:
           if [ "$GITHUB_REF_NAME" = main ]; then
             flags=(--prerelease)
           else
+            printf '\n%s\n' '**prism.zip** is Prism for Orbit, which downloads it by itself.' >> build/release-notes.md
             # The change list starts at the last release, not at a pre-release.
             previous=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
             flags=(${previous:+--notes-start-tag "$previous"})
           fi
           # --notes goes before the notes --generate-notes lists from the merged pull requests.
-          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" --title "Prism $VERSION" \
+          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" build/prism.zip --title "Prism $VERSION" \
             --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA" "${flags[@]}"
           echo "Published [Prism $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
