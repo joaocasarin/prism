@@ -73,12 +73,11 @@ jobs:
              Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Prism.
 
           Requires macOS 15 or later, on Apple silicon.
-
-          **prism.zip** is Prism for Orbit, which downloads it by itself.
           EOF
           if [ "$GITHUB_REF_NAME" = main ]; then
             flags=(--prerelease)
           else
+            printf '\n%s\n' '**prism.zip** is Prism for Orbit, which downloads it by itself.' >> build/release-notes.md
             # The change list starts at the last release, not at a pre-release.
             previous=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
             flags=(${previous:+--notes-start-tag "$previous"})
