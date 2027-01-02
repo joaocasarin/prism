@@ -19,17 +19,8 @@ Some games open through a launcher that has the same name and icon. Start the ga
 
 You need a Mac with Apple silicon and macOS 15 or later.
 
-1. Open the [latest release](https://github.com/joaocasarin/prism/releases/latest) and download the file that ends in `.dmg`, under **Assets**.
-2. Open the downloaded file. In the window that appears, drag the **Prism** icon onto the **Applications** folder.
-
-   <img src="docs/installer.png" width="560" alt="Installer window with the Prism icon on the left and the Applications folder on the right">
-
-3. Close that window and open your **Applications** folder. In Finder, choose **Go › Applications**.
-4. Open **Prism** from there, not from the installer window. macOS blocks it the first time, because the app isn't notarized by Apple. Click **Done**.
-5. Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to the message about Prism. Then confirm. You only do this once per download.
-6. Prism opens its window and adds its icon to the status bar, at the top of the screen. Turn on the apps that should use F1–F12.
-
-You can now eject the **Prism** disk in Finder and delete the `.dmg` file.
+1. Install [Orbit](https://github.com/joaocasarin/orbit#install) and open it.
+2. Click **Find Moons**, then **Download** next to Prism.
 
 ## Run in Xcode
 
@@ -45,7 +36,7 @@ To run the tests, press `Cmd+U`.
 
 ## Release
 
-Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and `prism.zip`, and publishes them in one release. `prism.zip` is Prism as a moon for Orbit, built from the same code. The release version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
+Merge `main` into the `release` branch. GitHub Actions runs the tests, builds `prism.zip`, the file Orbit downloads, and publishes it in a release. The release version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
 
 To publish a pre-release from `main`, open **Actions › Release › Run workflow** on GitHub. Its version ends in `-beta` and a number, such as `0.0.1-beta.1`.
 
