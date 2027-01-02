@@ -32,8 +32,6 @@ If you have the old Prism app, turn off **Open at login** in its window, quit it
 1. Open Prism from Orbit's window or from Orbit's menu in the menu bar.
 2. Turn on the apps that should use F1–F12. Open apps are in the list, along with the ones you changed before.
 
-Some games open through a launcher that has the same name and icon. Start the game first, then turn on the game, not the launcher.
-
 Prism works only while Orbit is running. To have it back after a restart, open the **…** menu in Orbit's window and turn on **Open at Login**. When you turn Prism off or quit Orbit, the keys go back to your Mac's default.
 
 ## Develop
