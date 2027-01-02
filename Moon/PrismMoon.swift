@@ -1,6 +1,6 @@
 import SwiftUI
 
-@objc(PrismMoon) final class PrismMoon: NSObject, OrbitMoon {
+@objc(Prism) final class Prism: NSObject, OrbitMoon {
     private let host: any OrbitHost
     private let model: PrismModel
 

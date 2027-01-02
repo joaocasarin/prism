@@ -11,15 +11,15 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Moon", "target-membership": [ "PrismMoon", "PrismTests" ], "membership-exceptions": [{"target":"PrismMoon","exclusions":["Info.plist"]},{"target":"PrismTests","exclusions":["Icon.png","Info.plist","PrismMoon.swift"]}] },
-    { "kind": "folder", "path": "Prism", "target-membership": [ "PrismMoon", "PrismTests" ] },
+    { "kind": "folder", "path": "Moon", "target-membership": [ "Prism", "PrismTests" ], "membership-exceptions": [{"target":"Prism","exclusions":["Info.plist"]},{"target":"PrismTests","exclusions":["Icon.png","Info.plist","PrismMoon.swift"]}] },
+    { "kind": "folder", "path": "Prism", "target-membership": [ "Prism", "PrismTests" ] },
     { "kind": "folder", "path": "PrismTests", "target-membership": [ "PrismTests" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/PrismTests.xctest", "id": "4FA1A29530E2E5B600568F7C", "type": "wrapper.cfbundle", "index": false },
-        { "path": "<PRODUCTS>/PrismMoon.moon", "id": "6D2E8F14B7A94C03A5D1E9F2", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/Prism.moon", "id": "6D2E8F14B7A94C03A5D1E9F2", "type": "wrapper.cfbundle", "index": false },
       ],
     },
   ],
@@ -30,7 +30,7 @@
       "product": "Products/PrismTests.xctest",
       "product-type": "bundle.unit-test",
       "dependencies": [
-        "PrismMoon",
+        "Prism",
       ],
       "build-phases": [
         "compile-sources",
@@ -60,9 +60,9 @@
       },
     },
     {
-      "name": "PrismMoon",
+      "name": "Prism",
       "id": "3C7B1E5A9D2F4860B4E7A1C6",
-      "product": "Products/PrismMoon.moon",
+      "product": "Products/Prism.moon",
       "product-type": "bundle",
       "build-phases": [
         "compile-sources",

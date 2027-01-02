@@ -9,7 +9,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>NSPrincipalClass</key>
-	<string>PrismMoon</string>
+	<string>Prism</string>
 	<key>OrbitContract</key>
 	<integer>1</integer>
 	<key>OrbitMinimumVersion</key>

@@ -39,7 +39,7 @@ jobs:
       - name: Choose the version
         run: |
           set -o pipefail
-          base=$(xcodebuild -project Prism.xcodeproj -target PrismMoon -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
+          base=$(xcodebuild -project Prism.xcodeproj -target Prism -showBuildSettings | awk '$1 == "MARKETING_VERSION" { print $3 }')
           # Prints the number after the last published tag that starts with $1.
           next() {
             local last

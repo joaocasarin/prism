@@ -28,7 +28,7 @@ try:
 except subprocess.CalledProcessError:
     sys.exit(0)  # No coverage in a run that failed to build.
 
-moon = next((t for t in report["targets"] if t["name"].startswith("PrismMoon.moon")), None)
+moon = next((t for t in report["targets"] if t["name"].startswith("Prism.moon")), None)
 if moon:
     folders = collections.defaultdict(lambda: [0, 0])
     for file in moon["files"]:

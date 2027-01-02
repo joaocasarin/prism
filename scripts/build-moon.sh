@@ -16,12 +16,12 @@ xcodebuild -project Prism.xcodeproj -scheme Prism -configuration Release -destin
 # The last part of the moon's ID. Orbit looks for this exact name.
 zip=build/prism.zip
 rm -f "$zip"
-ditto -c -k --keepParent build/DerivedData/Build/Products/Release/PrismMoon.moon "$zip"
+ditto -c -k --keepParent build/DerivedData/Build/Products/Release/Prism.moon "$zip"
 
 unzipped=$(mktemp -d)
 trap 'rm -rf "$unzipped"' EXIT
 ditto -x -k "$zip" "$unzipped"
-moon="$unzipped/PrismMoon.moon"
+moon="$unzipped/Prism.moon"
 codesign --verify --strict "$moon" || fail "the moon has a broken signature"
 [ "$(plutil -extract CFBundleShortVersionString raw "$moon/Contents/Info.plist")" = "$version" ] || fail "the moon has the wrong version"
 echo "Done: $zip"
