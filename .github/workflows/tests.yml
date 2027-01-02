@@ -3,8 +3,18 @@ name: Tests
 on:
   push:
     branches: [main]
+    # Nothing here reaches the moon or its tests. A file that is not listed runs them.
+    paths-ignore: &unrelated
+      - "*.md"
+      - LICENSE
+      - .gitignore
+      - "docs/**"
+      - "scripts/**"
+      - .github/workflows/release.yml
+  # Not for release: the merge into it runs these tests again before publishing.
   pull_request:
-    branches: [main, release]
+    branches: [main]
+    paths-ignore: *unrelated
   workflow_dispatch:
   # The release workflow runs these same tests before building.
   workflow_call:
