@@ -38,17 +38,25 @@ Prism works only while Orbit is running. To have it back after a restart, open t
 
 You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27.3 or later. Open `Prism.xcodeproj` and select the **Prism** scheme and the **My Mac** destination.
 
-Prism has no app of its own, so `Cmd+R` has nothing to open. Use these instead:
-
 | To check | Use |
 |---|---|
-| How the screen looks and responds | The preview in Xcode |
+| Prism working, with your apps and keyboard | `Cmd+R` |
+| How the screen looks while you edit it | The preview |
 | The rules, the keyboard and the built moon | The tests, with `Cmd+U` |
-| Everything together, as people will use it | A build in Orbit |
+| The moon inside Orbit, before a release | A build in Orbit |
+
+### Run it
+
+1. If Prism is on in Orbit, turn it off there. Two copies compete for the keyboard.
+2. Press `Cmd+R`. Prism opens in a plain window and works as it does in Orbit, with breakpoints and the console available.
+3. Turn on an app, switch to it and press a key such as `F1`.
+4. Close the window to finish. This puts the keys back to your Mac's default, which **Stop** in Xcode may not do.
+
+The window comes from `PrismRunner`, a small app that stands in for Orbit. It keeps its own settings, and releases don't include it.
 
 ### Preview the screen
 
-Open `Prism/UI/AppList.swift` and show the canvas with **Editor › Canvas**. It updates as you edit the code, and you can click the switches. The list has the apps open on your Mac. The preview keeps its own settings and doesn't change the keyboard, so it is safe to use while Prism is on in Orbit.
+Open `Prism/UI/AppList.swift` and show the canvas with **Editor › Canvas**. It updates as you edit the code. The preview keeps its own settings and doesn't change the keyboard.
 
 ### Try a build in Orbit
 
