@@ -11,8 +11,7 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Moon", "target-membership": [ "Prism", "PrismTests" ], "membership-exceptions": [{"target":"Prism","exclusions":["Info.plist"]},{"target":"PrismTests","exclusions":["Icon.png","Info.plist","PrismMoon.swift"]}] },
-    { "kind": "folder", "path": "Prism", "target-membership": [ "Prism", "PrismTests" ] },
+    { "kind": "folder", "path": "Prism", "target-membership": [ "Prism", "PrismTests" ], "membership-exceptions": [{"target":"Prism","exclusions":["Info.plist"]},{"target":"PrismTests","exclusions":["App/Prism.swift","Icon.png","Info.plist"]}] },
     { "kind": "folder", "path": "PrismTests", "target-membership": [ "PrismTests" ] },
     {
       "kind": "group",
@@ -75,7 +74,7 @@
         "CODE_SIGN_STYLE": "Manual",
         "CURRENT_PROJECT_VERSION": "1",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Moon/Info.plist",
+        "INFOPLIST_FILE": "Prism/Info.plist",
         "MACOSX_DEPLOYMENT_TARGET": "15.0",
         "MARKETING_VERSION": "0.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.joaocasarin.orbit.prism",
