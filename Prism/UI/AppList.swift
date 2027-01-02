@@ -6,6 +6,9 @@ struct AppList: View {
     @AppStorage("showsEnabledApps") private var showsEnabledApps = true
     @AppStorage("showsDisabledApps") private var showsDisabledApps = true
 
+    // Prism's own color, which macOS uses only while the Mac's accent color is Multicolor.
+    private let isMulticolor = UserDefaults.standard.object(forKey: "AppleAccentColor") == nil
+
     var body: some View {
         VStack(spacing: 0) {
             if model.keyboardFailed {
@@ -24,7 +27,9 @@ struct AppList: View {
                 section("Enabled", isExpanded: $showsEnabledApps, enabled: true)
                 section("Disabled", isExpanded: $showsDisabledApps, enabled: false)
             }
+            .scrollContentBackground(.hidden)
         }
+        .tint(isMulticolor ? Color(.accent) : nil)
     }
 
     private func section(_ title: String, isExpanded: Binding<Bool>, enabled: Bool) -> some View {

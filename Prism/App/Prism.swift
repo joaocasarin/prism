@@ -16,11 +16,6 @@ import SwiftUI
     func cleanUp() { model.stop() }
 
     func makeViewController() -> NSViewController {
-        // Prism's own color, which macOS uses only while the Mac's accent color is Multicolor.
-        let isMulticolor = UserDefaults.standard.object(forKey: "AppleAccentColor") == nil
-        return NSHostingController(rootView: AppList(model: model)
-            .tint(isMulticolor ? Color(.accent) : nil)
-            .scrollContentBackground(.hidden)
-            .defaultAppStorage(host.defaults))
+        NSHostingController(rootView: AppList(model: model).defaultAppStorage(host.defaults))
     }
 }
