@@ -44,3 +44,13 @@ struct AppList: View {
         }
     }
 }
+
+/// The screen at the size Orbit gives it, with its own settings and without touching the keyboard.
+#Preview {
+    let defaults = UserDefaults(suiteName: "PrismPreview")!
+    let model = PrismModel(rules: AppRules(defaults: defaults), setKeyboard: { _ in true })
+    AppList(model: model)
+        .defaultAppStorage(defaults)
+        .frame(width: 380, height: 396)
+        .onAppear { model.update() }
+}
