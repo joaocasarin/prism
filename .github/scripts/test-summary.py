@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints a Markdown summary of a test run: results, failures and the app's code coverage by folder.
+"""Prints a Markdown summary of a test run: results, failures and the moon's code coverage by folder.
 
 Usage: test-summary.py <path to .xcresult>. The test workflow appends it to the run's summary page."""
 import collections
@@ -28,15 +28,15 @@ try:
 except subprocess.CalledProcessError:
     sys.exit(0)  # No coverage in a run that failed to build.
 
-app = next((t for t in report["targets"] if t["name"].startswith("Prism.app")), None)
-if app:
+moon = next((t for t in report["targets"] if t["name"].startswith("PrismMoon.moon")), None)
+if moon:
     folders = collections.defaultdict(lambda: [0, 0])
-    for file in app["files"]:
+    for file in moon["files"]:
         folder = file["path"].split("/Prism/")[-1].split("/")[0]
         folders[folder][0] += file["coveredLines"]
         folders[folder][1] += file["executableLines"]
     print()
-    print(f"### Coverage: {app['lineCoverage']:.1%}")
+    print(f"### Coverage: {moon['lineCoverage']:.1%}")
     print()
     print("| Folder | Lines covered |")
     print("|---|---|")

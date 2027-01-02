@@ -1,7 +1,6 @@
 import AppKit
 import IOKit.hidsystem
 import Testing
-@testable import Prism
 
 /// Loads the built PrismMoon.moon the way Orbit does.
 @MainActor
@@ -10,7 +9,7 @@ struct PrismMoonTests {
     private let bundle: Bundle
 
     init() throws {
-        let url = Bundle.main.bundleURL.deletingLastPathComponent().appending(path: "PrismMoon.moon")
+        let url = Bundle(for: FakeHost.self).bundleURL.deletingLastPathComponent().appending(path: "PrismMoon.moon")
         bundle = try #require(Bundle(url: url))
     }
 
@@ -81,7 +80,7 @@ struct PrismMoonTests {
     }
 }
 
-private final class SpyDefaults: UserDefaults {
+private nonisolated final class SpyDefaults: UserDefaults {
     private(set) var keysRead: Set<String> = []
 
     override func object(forKey key: String) -> Any? {
