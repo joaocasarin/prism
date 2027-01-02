@@ -4,11 +4,6 @@ extension NSRunningApplication {
     var bundleIDOrPath: String? {
         bundleIdentifier ?? (bundleURL ?? executableURL)?.path
     }
-
-    static var otherPrism: NSRunningApplication? {
-        runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
-            .first { $0 != .current && !$0.isTerminated }
-    }
 }
 
 extension AppEntry {
