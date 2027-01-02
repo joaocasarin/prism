@@ -12,8 +12,7 @@ Prism doesn't open by itself. Orbit downloads it, shows its screen and keeps it 
 
 - [Install](#install)
 - [Use](#use)
-- [Run the tests](#run-the-tests)
-- [Try a build in Orbit](#try-a-build-in-orbit)
+- [Develop](#develop)
 - [Release](#release)
 - [License](#license)
 
@@ -33,21 +32,33 @@ If you have the old Prism app, turn off **Open at login** in its window, quit it
 1. Open Prism from Orbit's window or from Orbit's menu in the menu bar.
 2. Turn on the apps that should use F1–F12. Open apps are in the list, along with the ones you changed before.
 
-Some games open through a launcher that has the same name and icon. Start the game first, then turn on the game, not the launcher. For Tibia, choose `com.tibia.client`.
-
 Prism works only while Orbit is running. To have it back after a restart, open the **…** menu in Orbit's window and turn on **Open at Login**. When you turn Prism off or quit Orbit, the keys go back to your Mac's default.
 
-## Run the tests
+## Develop
 
-You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27.3 or later.
+You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27.3 or later. Open `Prism.xcodeproj` and select the **Prism** scheme and the **My Mac** destination.
 
-1. Open `Prism.xcodeproj` in Xcode.
-2. Select the **Prism** scheme and the **My Mac** destination.
-3. Press `Cmd+U`.
+| To check | Use |
+|---|---|
+| Prism working, with your apps and keyboard | `Cmd+R` |
+| How the screen looks while you edit it | The preview |
+| The rules, the keyboard and the built moon | The tests, with `Cmd+U` |
+| The moon inside Orbit, before a release | A build in Orbit |
 
-`Cmd+R` has nothing to open, because Prism runs only inside Orbit.
+### Run it
 
-## Try a build in Orbit
+1. If Prism is on in Orbit, turn it off there. Two copies compete for the keyboard.
+2. Press `Cmd+R`. Prism opens in a plain window and works as it does in Orbit, with breakpoints and the console available.
+3. Turn on an app, switch to it and press a key such as `F1`.
+4. Close the window to finish. This puts the keys back to your Mac's default, which **Stop** in Xcode may not do.
+
+The window comes from `PrismRunner`, a small app that stands in for Orbit. It keeps its own settings, and releases don't include it.
+
+### Preview the screen
+
+Open `Prism/UI/AppList.swift` and show the canvas with **Editor › Canvas**. It updates as you edit the code. The preview keeps its own settings and doesn't change the keyboard.
+
+### Try a build in Orbit
 
 Build the moon with a version higher than the one you have:
 
