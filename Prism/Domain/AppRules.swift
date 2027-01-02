@@ -8,7 +8,7 @@ struct AppRules {
     private(set) var disabledPathsByAppID: [String: String]
     private let defaults: UserDefaults
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults) {
         self.defaults = defaults
         pathsByAppID = Self.saved(Self.enabledKey, in: defaults).compactMapValues { $0 as? String }
         disabledPathsByAppID = Self.saved(Self.disabledKey, in: defaults).compactMapValues { $0 as? String }

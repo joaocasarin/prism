@@ -1,6 +1,6 @@
 import SwiftUI
 
-@objc(PrismMoon) final class PrismMoon: NSObject, OrbitMoon {
+@objc(Prism) final class Prism: NSObject, OrbitMoon {
     private let host: any OrbitHost
     private let model: PrismModel
 
@@ -16,7 +16,7 @@ import SwiftUI
     func cleanUp() { model.stop() }
 
     func makeViewController() -> NSViewController {
-        // Prism.app's own color, which macOS uses only while the Mac's accent color is Multicolor.
+        // Prism's own color, which macOS uses only while the Mac's accent color is Multicolor.
         let isMulticolor = UserDefaults.standard.object(forKey: "AppleAccentColor") == nil
         return NSHostingController(rootView: AppList(model: model)
             .tint(isMulticolor ? Color(.accent) : nil)

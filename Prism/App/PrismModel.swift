@@ -5,14 +5,13 @@ import Observation
 final class PrismModel {
     private(set) var rules: AppRules
     private(set) var entries: [AppEntry] = []
-    private(set) var functionKeysOn = false
     private(set) var keyboardFailed = false
 
     private let setKeyboard: @MainActor (FnKeyMode) -> Bool
     private let keyboardDidFail: @MainActor () -> Void
 
     init(
-        rules: AppRules = AppRules(),
+        rules: AppRules,
         setKeyboard: @escaping @MainActor (FnKeyMode) -> Bool = Keyboard.apply,
         keyboardDidFail: @escaping @MainActor () -> Void = {}
     ) {
@@ -48,7 +47,6 @@ final class PrismModel {
         let focusedApp = NSWorkspace.shared.frontmostApplication
         let mode = rules.mode(for: focusedApp?.bundleIDOrPath, systemDefault: Keyboard.systemDefault)
         apply(mode)
-        functionKeysOn = mode == .function && !keyboardFailed
 
         var found: [String: AppEntry] = [:]
         for (id, path) in rules.pathsByAppID.merging(rules.disabledPathsByAppID, uniquingKeysWith: { enabled, _ in enabled }) {

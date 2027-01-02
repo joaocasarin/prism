@@ -1,16 +1,15 @@
 import AppKit
 import IOKit.hidsystem
 import Testing
-@testable import Prism
 
-/// Loads the built PrismMoon.moon the way Orbit does.
+/// Loads the built Prism.moon the way Orbit does.
 @MainActor
-struct PrismMoonTests {
+struct MoonTests {
     private let host = FakeHost()
     private let bundle: Bundle
 
     init() throws {
-        let url = Bundle.main.bundleURL.deletingLastPathComponent().appending(path: "PrismMoon.moon")
+        let url = Bundle(for: FakeHost.self).bundleURL.deletingLastPathComponent().appending(path: "Prism.moon")
         bundle = try #require(Bundle(url: url))
     }
 
@@ -19,7 +18,7 @@ struct PrismMoonTests {
         #expect(bundle.bundleIdentifier == "com.joaocasarin.orbit.prism")
         #expect(info["CFBundleDisplayName"] as? String == "Prism")
         #expect((info["CFBundleShortVersionString"] as? String)?.wholeMatch(of: /[0-9]+(\.[0-9]+)*/) != nil)
-        #expect(info["NSPrincipalClass"] as? String == "PrismMoon")
+        #expect(info["NSPrincipalClass"] as? String == "Prism")
         #expect(info["OrbitContract"] as? Int == 1)
         #expect(info["OrbitMinimumVersion"] as? String == "0.0.1")
         #expect((info["OrbitPermissions"] as? [String])?.isEmpty == true)
@@ -81,7 +80,7 @@ struct PrismMoonTests {
     }
 }
 
-private final class SpyDefaults: UserDefaults {
+private nonisolated final class SpyDefaults: UserDefaults {
     private(set) var keysRead: Set<String> = []
 
     override func object(forKey key: String) -> Any? {
@@ -97,7 +96,7 @@ private final class FakeHost: NSObject, OrbitHost {
     private(set) var messages: [String] = []
 
     override init() {
-        let suite = "PrismMoonTests"
+        let suite = "MoonTests"
         settings = SpyDefaults(suiteName: suite)!
         settings.removePersistentDomain(forName: suite)
     }

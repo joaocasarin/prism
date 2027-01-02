@@ -1,17 +1,19 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Prism icon"></p>
+<p align="center"><img src="Prism/Icon.png" width="128" alt="Prism icon"></p>
 
 # Prism
 
-Prism is a macOS status bar app that switches your Mac's top-row keys based on the app in focus.
+Prism is a moon for [Orbit](https://github.com/joaocasarin/orbit), the Mac app that holds small tools. It switches your Mac's top-row keys based on the app in focus.
 
-Pick the apps that need F1–F12, such as a game. While one of them is in focus, the keys work as F1–F12 without holding `fn`. In every other app, they go back to your Mac's default, such as brightness, volume and media controls. The status bar icon fills in while F1–F12 are on.
+Pick the apps that need F1–F12, such as a game. While one of them is in focus, the keys work as F1–F12 without holding `fn`. In every other app, they go back to your Mac's default, such as brightness, volume and media controls.
 
-Some games open through a launcher that has the same name and icon. Start the game first, then turn on the game, not the launcher. For Tibia, choose `com.tibia.client`.
+Prism doesn't open by itself. Orbit downloads it, shows its screen and keeps it working in the background.
 
 ## Contents
 
 - [Install](#install)
-- [Run in Xcode](#run-in-xcode)
+- [Use](#use)
+- [Run the tests](#run-the-tests)
+- [Try a build in Orbit](#try-a-build-in-orbit)
 - [Release](#release)
 - [License](#license)
 
@@ -19,35 +21,47 @@ Some games open through a launcher that has the same name and icon. Start the ga
 
 You need a Mac with Apple silicon and macOS 15 or later.
 
-1. Open the [latest release](https://github.com/joaocasarin/prism/releases/latest) and download the file that ends in `.dmg`, under **Assets**.
-2. Open the downloaded file. In the window that appears, drag the **Prism** icon onto the **Applications** folder.
+1. [Install Orbit](https://github.com/joaocasarin/orbit#install) and open it.
+2. Click **Find Moons**, then **Download** next to Prism. It turns on as soon as the download ends.
 
-   <img src="docs/installer.png" width="560" alt="Installer window with the Prism icon on the left and the Applications folder on the right">
+New versions also show up in **Find Moons**. Your chosen apps stay when you update.
 
-3. Close that window and open your **Applications** folder. In Finder, choose **Go › Applications**.
-4. Open **Prism** from there, not from the installer window. macOS blocks it the first time, because the app isn't notarized by Apple. Click **Done**.
-5. Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to the message about Prism. Then confirm. You only do this once per download.
-6. Prism opens its window and adds its icon to the status bar, at the top of the screen. Turn on the apps that should use F1–F12.
+If you have the old Prism app, turn off **Open at login** in its window, quit it and delete it. With both running, they compete for the keyboard. The apps you chose there don't come along, so choose them again in Orbit.
 
-You can now eject the **Prism** disk in Finder and delete the `.dmg` file.
+## Use
 
-## Run in Xcode
+1. Open Prism from Orbit's window or from Orbit's menu in the menu bar.
+2. Turn on the apps that should use F1–F12. Open apps are in the list, along with the ones you changed before.
 
-You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27 or later.
+Some games open through a launcher that has the same name and icon. Start the game first, then turn on the game, not the launcher. For Tibia, choose `com.tibia.client`.
+
+Prism works only while Orbit is running. To have it back after a restart, open the **…** menu in Orbit's window and turn on **Open at Login**. When you turn Prism off or quit Orbit, the keys go back to your Mac's default.
+
+## Run the tests
+
+You need a Mac with Apple silicon, macOS 15 or later, and Xcode 27.3 or later.
 
 1. Open `Prism.xcodeproj` in Xcode.
 2. Select the **Prism** scheme and the **My Mac** destination.
-3. Press `Cmd+R`.
+3. Press `Cmd+U`.
 
-Only one copy of Prism runs at a time. Quit any open copy before you press `Cmd+R`, or Xcode will show that copy instead of your build.
+`Cmd+R` has nothing to open, because Prism runs only inside Orbit.
 
-To run the tests, press `Cmd+U`.
+## Try a build in Orbit
+
+Build the moon with a version higher than the one you have:
+
+```bash
+scripts/build-moon.sh 0.0.3
+```
+
+The script creates `build/prism.zip`. Then follow [Try it in Orbit](https://github.com/joaocasarin/orbit/blob/main/DEVELOP.md#try-it-in-orbit), which shows how to serve that file to a development build of Orbit.
 
 ## Release
 
-Merge `main` into the `release` branch. GitHub Actions runs the tests, builds the `.dmg` and `prism.zip`, and publishes them in one release. `prism.zip` is Prism as a moon for Orbit, built from the same code. The release version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
+Merge `main` into the `release` branch. GitHub Actions runs the tests, builds `prism.zip` and publishes it in a release. Orbit's catalog looks for new versions every hour. The release version is the project's version plus the next number, such as `0.0.1` and then `0.0.2`.
 
-To publish a pre-release from `main`, open **Actions › Release › Run workflow** on GitHub. Its version ends in `-beta` and a number, such as `0.0.1-beta.1`.
+To publish a pre-release from `main`, open **Actions › Release › Run workflow** on GitHub. Its version ends in `-beta` and a number, such as `0.0.1-beta.1`. Orbit doesn't list pre-releases.
 
 ## License
 

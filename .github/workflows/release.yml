@@ -54,10 +54,7 @@ jobs:
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
-      - name: Build the app and the disk image
-        run: ./scripts/build-dmg.sh "$VERSION"
-
-      - name: Build the moon for Orbit
+      - name: Build the moon
         run: ./scripts/build-moon.sh "$VERSION"
 
       - name: Publish the release
@@ -67,22 +64,21 @@ jobs:
           cat > build/release-notes.md <<EOF
           ## Install
 
-          1. Download **Prism-$VERSION.dmg** below and open it.
-          2. Drag **Prism** onto **Applications**. Then open Prism from your Applications folder.
-          3. macOS blocks it the first time, because the app isn't notarized by Apple.
-             Open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Prism.
+          Prism is a moon for [Orbit](https://github.com/joaocasarin/orbit). In Orbit, open **Find Moons** and click **Download** next to Prism.
+
+          **prism.zip** below is the file Orbit downloads by itself. You don't need to open it.
 
           Requires macOS 15 or later, on Apple silicon.
           EOF
           if [ "$GITHUB_REF_NAME" = main ]; then
+            printf '\n%s\n' "This is a pre-release, so Orbit doesn't list it." >> build/release-notes.md
             flags=(--prerelease)
           else
-            printf '\n%s\n' '**prism.zip** is Prism for Orbit, which downloads it by itself.' >> build/release-notes.md
             # The change list starts at the last release, not at a pre-release.
             previous=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
             flags=(${previous:+--notes-start-tag "$previous"})
           fi
           # --notes goes before the notes --generate-notes lists from the merged pull requests.
-          gh release create "v$VERSION" "build/Prism-$VERSION.dmg" build/prism.zip --title "Prism $VERSION" \
+          gh release create "v$VERSION" build/prism.zip --title "Prism $VERSION" \
             --notes "$(cat build/release-notes.md)" --generate-notes --target "$GITHUB_SHA" "${flags[@]}"
           echo "Published [Prism $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)." >> "$GITHUB_STEP_SUMMARY"
